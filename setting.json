@@ -1,0 +1,24 @@
+{
+    "tailwindCSS.experimental.configFile": "tailwind.config.js",
+    "tailwindCSS.classAttributes": [
+        "class",
+        "className",
+        "contentContainerClassName",
+        "inputClassName",
+        "labelClassName"
+    ],
+    "tailwindCSS.includeLanguages": {
+        "javascript": "javascript",
+        "javascriptreact": "javascript",
+        "typescript": "typescript",
+        "typescriptreact": "typescript"
+    },
+    "tailwindCSS.experimental.classRegex": [
+        "className\\s*=\\s*\"([^\"]*)\"",
+        "className\\s*=\\s*'([^']*)'",
+        "className\\s*=\\s*\\{`([^`]*)`\\}"
+    ],
+    "editor.quickSuggestions": {
+        "strings": "on"
+    }
+}

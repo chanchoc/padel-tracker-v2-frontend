@@ -1,29 +1,41 @@
 {
-  "expo": {
-    "name": "frontend",
-    "slug": "frontend",
-    "version": "1.0.0",
-    "orientation": "portrait",
-    "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
-    "splash": {
-      "image": "./assets/splash-icon.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
-    },
-    "ios": {
-      "supportsTablet": true
-    },
-    "android": {
-      "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
-      }
-    },
-    "web": {
-      "favicon": "./assets/favicon.png"
+    "expo": {
+        "name": "Padel Tracker",
+        "slug": "frontend",
+        "version": "1.0.3",
+        "orientation": "portrait",
+        "icon": "./assets/images/icon.png",
+        "scheme": "padeltracker",
+        "userInterfaceStyle": "light",
+        "backgroundColor": "#0d0d08",
+        "splash": {
+            "image": "./assets/images/splash-icon.png",
+            "resizeMode": "contain",
+            "backgroundColor": "#0d0d08"
+        },
+        "ios": {
+            "supportsTablet": true
+        },
+        "android": {
+            "adaptiveIcon": {
+                "backgroundColor": "#0d0d08",
+                "foregroundImage": "./assets/images/adaptive-icon.png",
+                "backgroundImage": "./assets/images/adaptive-icon.png",
+                "monochromeImage": "./assets/images/adaptive-icon.png"
+            },
+            "package": "com.chanchoc.frontend",
+            "softwareKeyboardLayoutMode": "pan",
+            "versionCode": 20
+        },
+        "web": {
+            "favicon": "./assets/images/favicon.png"
+        },
+        "plugins": ["expo-router", "expo-font", "@react-native-community/datetimepicker"],
+        "extra": {
+            "router": {},
+            "eas": {
+                "projectId": "c77ff112-a3ec-4fa1-8dbb-840dbd440fd3"
+            }
+        }
     }
-  }
 }
