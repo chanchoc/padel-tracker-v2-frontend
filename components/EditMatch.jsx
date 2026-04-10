@@ -138,10 +138,10 @@ export function EditMatch({ matchId }) {
                 position: "top",
                 visibilityTime: 1500,
             });
-            router.replace(`/match-details/${matchId}`);
+            refreshMatches();
             setTimeout(() => {
-                refreshMatches();
-            }, 0);
+                router.back();
+            }, 300);
         } catch (error) {
             console.error("Error updating match:", error);
             Toast.show({
@@ -337,6 +337,36 @@ export function EditMatch({ matchId }) {
                         updating={updating}
                     />
                     <View className="w-full h-px bg-divider my-1" />
+                    {/* Result */}
+                    <Text className="text-tsecondary text-sm mb-2 mt-4 font-lexend">Result:</Text>
+                    <FormDropdown
+                        control={control}
+                        name="result"
+                        label="Result"
+                        placeholder="Select result"
+                        options={[
+                            { _id: "Win", name: "Win" },
+                            { _id: "Lose", name: "Lose" },
+                            { _id: "Draw", name: "Draw" },
+                            { _id: "DNF", name: "Did not finish" },
+                        ]}
+                        displayKey="name"
+                        valueKey="_id"
+                        icon={<ResultIcon />}
+                        required={true}
+                        updating={updating}
+                    />
+                    <FormInput
+                        control={control}
+                        name="score"
+                        label="Score"
+                        placeholder="Score"
+                        keyboardType="default"
+                        maxLength={100}
+                        icon={<ScoreIcon size={24} />}
+                        updating={updating}
+                    />
+                    <View className="w-full h-px bg-divider my-1" />
                     {/* Players */}
                     <View className="flex-1 flex-row items-center justify-between mb-2 mt-4">
                         <Text className="text-tsecondary text-sm font-lexend">Players:</Text>
@@ -370,36 +400,6 @@ export function EditMatch({ matchId }) {
                         icon={<OpponentIcon />}
                         updating={updating}
                         multiple={true}
-                    />
-                    <View className="w-full h-px bg-divider my-1" />
-                    {/* Result */}
-                    <Text className="text-tsecondary text-sm mb-2 mt-4 font-lexend">Result:</Text>
-                    <FormDropdown
-                        control={control}
-                        name="result"
-                        label="Result"
-                        placeholder="Select result"
-                        options={[
-                            { _id: "Win", name: "Win" },
-                            { _id: "Lose", name: "Lose" },
-                            { _id: "Draw", name: "Draw" },
-                            { _id: "DNF", name: "Did not finish" },
-                        ]}
-                        displayKey="name"
-                        valueKey="_id"
-                        icon={<ResultIcon />}
-                        required={true}
-                        updating={updating}
-                    />
-                    <FormInput
-                        control={control}
-                        name="score"
-                        label="Score"
-                        placeholder="Score"
-                        keyboardType="default"
-                        maxLength={100}
-                        icon={<ScoreIcon size={24} />}
-                        updating={updating}
                     />
                     <View className="w-full h-px bg-divider my-1" />
                     {/* Comments */}

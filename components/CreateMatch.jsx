@@ -105,10 +105,10 @@ export function CreateMatch() {
                 position: "top",
                 visibilityTime: 1500,
             });
-            router.replace("/(tabs)");
+            refreshMatches();
             setTimeout(() => {
-                refreshMatches();
-            }, 0);
+                router.replace("/(tabs)");
+            }, 300);
         } catch (error) {
             console.error("Error creating match:", error);
             Toast.show({
@@ -304,6 +304,36 @@ export function CreateMatch() {
                         updating={updating}
                     />
                     <View className="w-full h-px bg-divider my-1" />
+                    {/* Result */}
+                    <Text className="text-tsecondary text-sm mb-2 mt-4 font-lexend">Result:</Text>
+                    <FormDropdown
+                        control={control}
+                        name="result"
+                        label="Result"
+                        placeholder="Select result"
+                        options={[
+                            { _id: "Win", name: "Win" },
+                            { _id: "Lose", name: "Lose" },
+                            { _id: "Draw", name: "Draw" },
+                            { _id: "DNF", name: "Did not finish" },
+                        ]}
+                        displayKey="name"
+                        valueKey="_id"
+                        icon={<ResultIcon />}
+                        required={true}
+                        updating={updating}
+                    />
+                    <FormInput
+                        control={control}
+                        name="score"
+                        label="Score"
+                        placeholder="Score"
+                        keyboardType="default"
+                        maxLength={100}
+                        icon={<ScoreIcon size={24} />}
+                        updating={updating}
+                    />
+                    <View className="w-full h-px bg-divider my-1" />
                     {/* Players */}
                     <View className="flex-1 flex-row items-center justify-between mb-2 mt-4">
                         <Text className="text-tsecondary text-sm mb-2 font-lexend">Players:</Text>
@@ -337,36 +367,6 @@ export function CreateMatch() {
                         icon={<OpponentIcon />}
                         updating={updating}
                         multiple={true}
-                    />
-                    <View className="w-full h-px bg-divider my-1" />
-                    {/* Result */}
-                    <Text className="text-tsecondary text-sm mb-2 mt-4 font-lexend">Result:</Text>
-                    <FormDropdown
-                        control={control}
-                        name="result"
-                        label="Result"
-                        placeholder="Select result"
-                        options={[
-                            { _id: "Win", name: "Win" },
-                            { _id: "Lose", name: "Lose" },
-                            { _id: "Draw", name: "Draw" },
-                            { _id: "DNF", name: "Did not finish" },
-                        ]}
-                        displayKey="name"
-                        valueKey="_id"
-                        icon={<ResultIcon />}
-                        required={true}
-                        updating={updating}
-                    />
-                    <FormInput
-                        control={control}
-                        name="score"
-                        label="Score"
-                        placeholder="Score"
-                        keyboardType="default"
-                        maxLength={100}
-                        icon={<ScoreIcon size={24} />}
-                        updating={updating}
                     />
                     <View className="w-full h-px bg-divider my-1" />
                     {/* Comments */}

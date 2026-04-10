@@ -19,10 +19,6 @@ export function DeleteMatch({ matchId }) {
         setIsLoading(true);
         try {
             await deleteMatch(matchId);
-            router.replace("/(tabs)");
-            setTimeout(() => {
-                refreshMatches();
-            }, 0);
             Toast.show({
                 type: "success",
                 text1: "Match deleted",
@@ -30,6 +26,10 @@ export function DeleteMatch({ matchId }) {
                 position: "top",
                 visibilityTime: 1500,
             });
+            refreshMatches();
+            setTimeout(() => {
+                router.replace("/(tabs)");
+            }, 300);
         } catch (error) {
             console.error("Error deleting match:", error);
             Toast.show({
